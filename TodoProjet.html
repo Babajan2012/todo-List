@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fa">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TODO App</title>
+
+    <link rel="stylesheet" href="./css/style3.css">
+
+
+</head>
+
+<body class="dark">
+
+    <button class="toggle-mode" id="modeToggle">☀️</button>
+
+    <div class="header">
+        <h1>لیست وظایف</h1>
+    </div>
+ 
+    <div class="container">
+        <div class="input-wrapper">
+            <input id="todoInput" class="todo-input" placeholder="افزودن وظیفه جدید..." />
+            <button id="addBtn" class="add-btn">+</button>
+        </div>
+
+        <ul id="todoList" class="todo-list">
+
+        </ul>
+
+        <div class="filter-clear-wrapper">
+            <div id="remainingCount">0 باقی مانده</div>
+
+            <div class="filters">
+                <button data-filter="all" id="p" class="hh active">همه</button>
+                <button data-filter="active" id="p" class="on">فعال</button>
+                <button data-filter="completed" id="p" class="off">تکمیل‌شده</button>
+            </div>
+
+            <div id="clearCompleted">حذف تکمیل‌شده‌ها</div>
+        </div>
+    </div>
+
+
+    <script src="./js/todo.js"></script>
+
+
+
+
+</body>
+
+</html>

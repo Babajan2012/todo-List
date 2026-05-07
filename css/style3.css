@@ -1,0 +1,317 @@
+:root {
+  --bg: #f5f5f7;
+  --text: #333;
+  --card-bg: #fff;
+  --input-bg: #fff;
+  --shadow: rgba(0, 0, 0, 0.12);
+  --header-bg: linear-gradient(135deg, #7a4bff, #4facfe);
+  --header-text: #fff;
+  --filter-active: #4f6bff;
+}
+
+body.dark {
+  --bg: #1c1c1e;
+  --text: #e0e0e0;
+  --card-bg: #2c2c2e;
+  --input-bg: #3a3a3c;
+  --shadow: rgba(0, 0, 0, 0.7);
+  --header-bg: linear-gradient(135deg, #4c4cff, #915eff);
+  --header-text: #fff;
+  --filter-active: #7f97ff;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: sans-serif;
+  direction: rtl;
+  min-height: 100vh;
+}
+
+/* --- HEADER --- */
+.header {
+  padding: 60px 20px;
+  text-align: center;
+  background: var(--header-bg);
+  color: var(--header-text);
+}
+
+.header h1 {
+  font-size: 2.4rem;
+  margin: 0;
+}
+
+/* --- CONTAINER --- */
+.container {
+  max-width: 550px;
+  margin: -40px auto 40px;
+  padding: 0 20px;
+}
+
+.todo-input {
+  width: 100%;
+  padding: 15px 18px;
+  background: var(--input-bg);
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  color: var(--text);
+  box-shadow: 0 3px 10px var(--shadow);
+}
+
+ul.todo-list {
+  list-style: none;
+  padding: 0;
+  margin-top: 20px;
+}
+
+/* --- TODO ITEM --- */
+.todo-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--card-bg);
+  padding: 13px 18px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  box-shadow: 0 2px 6px var(--shadow);
+  transition: 0.2s;
+  cursor: grab;
+}
+
+.todo-item:active {
+  cursor: grabbing;
+}
+
+.todo-item.dragging {
+  opacity: 0.4;
+  transform: scale(0.97);
+}
+
+.drop-zone {
+  border: 2px dashed #6b8cff;
+  border-radius: 8px;
+}
+
+.label {
+  font-size: 1rem;
+}
+
+.completed .label {
+  text-decoration: line-through;
+  opacity: 0.5;
+}
+
+/* --- FILTER + CLEAR AREA --- */
+.filter-clear-wrapper {
+  background: var(--card-bg);
+  box-shadow: 0 2px 8px var(--shadow);
+  border-radius: 10px;
+  padding: 10px 20px;
+  margin-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.filters {
+  display: flex;
+  gap: 8px;
+}
+
+.filters button {
+  background: none;
+  border: none;
+  padding: 7px 15px;
+  border-radius: 20px;
+  cursor: pointer;
+  color: var(--text);
+}
+
+.filters button.active {
+  background: var(--filter-active);
+  color: white;
+}
+
+#clearCompleted {
+  cursor: pointer;
+  padding: 7px 15px;
+  border-radius: 20px;
+}
+
+.toggle-mode {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  font-size: 1.6rem;
+  border: none;
+  background: none;
+  color: white;
+  cursor: pointer;
+}
+
+.todo-input {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+ul.todo-list {
+  width: 100%;
+  padding: 0;
+  margin: 20px 0 0 0;
+  /* فقط فاصله بالای لیست */
+  box-sizing: border-box;
+}
+
+.todo-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--card-bg);
+  padding: 13px 18px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  box-shadow: 0 2px 6px var(--shadow);
+}
+
+.todo-item .left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.delete-btn {
+  background: transparent;
+  border: none;
+  font-size: 1.2rem;
+  color: #ff5555;
+  cursor: pointer;
+  padding: 5px;
+  border-radius: 6px;
+  transition: 0.2s;
+}
+
+.delete-btn:hover {
+  background: rgba(255, 80, 80, 0.15);
+}
+
+/* مخفی کردن چک‌باکس اصلی */
+.todo-item .check {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 26px;
+  height: 26px;
+  border: 2px solid var(--filter-active);
+  border-radius: 6px;
+  margin: 0;
+  cursor: pointer;
+  position: relative;
+  transition: 0.2s;
+  background: var(--card-bg);
+}
+
+/* وقتی موس روش میره */
+.todo-item .check:hover {
+  border-color: #7d90ff;
+}
+
+/* حالت تیک خورده */
+.todo-item .check:checked {
+  background: var(--filter-active);
+  border-color: var(--filter-active);
+}
+
+/* علامت تیک */
+.todo-item .check:checked::after {
+  content: "✔";
+  position: absolute;
+  top: 2px;
+  left: 5px;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+#myForm .right {
+  top: 13%;
+  right: 1%;
+}
+
+.input-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 550px; /* هم اندازه container */
+  margin-bottom: 20px;
+}
+
+.todo-input {
+  width: 100%;
+  padding: 15px 50px 15px 18px; /* جا برای دکمه سمت راست */
+  background: var(--input-bg);
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  color: var(--text);
+  box-shadow: 0 3px 10px var(--shadow);
+  box-sizing: border-box;
+}
+
+.add-btn {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  border: none;
+  background-color: #1299cf;
+  color: white;
+  font-size: 24px;
+  font-weight: bold;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 2px 6px var(--shadow);
+  transition: 0.2s;
+}
+
+.add-btn:hover {
+  background-color: #45a049;
+}
+
+.draging {
+  opacity: 0.5;
+}
+
+.delete {
+  pointer-events: none;
+  animation: remove 0.2s forwards;
+}
+
+@keyframes remove {
+  0% {
+    opacity: 0.5;
+    transform: translateX(20%);
+  }
+  50% {
+    transform: translateX(25%) rotateZ(40deg);
+    opacity: 0.3;
+  }
+  100% {
+    transform: translateX(30%) rotateZ(90deg);
+    opacity: 0;
+  }
+}
+
+.todo-item.checked .label {
+  text-decoration: line-through;
+  color: grey;
+}
+
+.d-none{
+  display: none;
+}
+
